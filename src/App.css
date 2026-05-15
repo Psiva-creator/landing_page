@@ -1,0 +1,46 @@
+/* ============================================
+   SAVORIA - Component Styles
+   ============================================ */
+
+/* These are kept minimal since Tailwind handles most styling.
+   Only complex, non-utility patterns live here. */
+
+/* Magnetic Button Effect */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-magnetic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-brand-gold), var(--color-brand-gold-light));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.btn-magnetic:hover::before {
+  opacity: 1;
+}
+
+.btn-magnetic span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Divider ornament */
+.ornament-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ornament-line::before,
+.ornament-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brand-gold), transparent);
+}
