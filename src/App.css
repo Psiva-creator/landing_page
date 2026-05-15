@@ -2,9 +2,6 @@
    SAVORIA - Component Styles
    ============================================ */
 
-/* These are kept minimal since Tailwind handles most styling.
-   Only complex, non-utility patterns live here. */
-
 /* Magnetic Button Effect */
 .btn-magnetic {
   position: relative;
@@ -43,4 +40,72 @@
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-brand-gold), transparent);
+}
+
+/* ============================================
+   Animated Border Glow on Cards
+   ============================================ */
+
+.border-glow {
+  position: relative;
+}
+
+.border-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, transparent 40%, rgba(212, 168, 83, 0.3) 50%, transparent 60%);
+  background-size: 300% 300%;
+  animation: border-sweep 6s ease-in-out infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.border-glow:hover::after {
+  opacity: 1;
+}
+
+@keyframes border-sweep {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* ============================================
+   Floating Label Inputs
+   ============================================ */
+
+.input-fancy {
+  position: relative;
+}
+
+.input-fancy input:focus,
+.input-fancy select:focus,
+.input-fancy textarea:focus {
+  border-color: var(--color-brand-gold);
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.1);
+}
+
+/* ============================================
+   Image Parallax Container
+   ============================================ */
+
+.parallax-img {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ============================================
+   Rotating decorative star
+   ============================================ */
+
+.spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
